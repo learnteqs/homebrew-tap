@@ -1,0 +1,42 @@
+name: update conformica
+
+# Keeps Casks/conformica.rb on the newest published Conformica release,
+# pre-releases included. It reads the public learnteqs/conformica releases
+# with this repository's own token, so it needs no secret.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-conformica
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Point the cask at the newest release
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(.github/scripts/update-conformica.sh)"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.bump.outputs.version != ''
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/conformica.rb
+          git commit -m "conformica ${VERSION}"
+          git push
