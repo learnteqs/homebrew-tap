@@ -39,9 +39,8 @@ cask "conformica" do
   ]
 
   caveats <<~EOS
-    Conformica #{version} is an alpha pre-release, and the app is not signed or
-    notarized. macOS blocks it the first time you open it. To allow it, open
-    System Settings > Privacy & Security, click Open Anyway, then open
-    Conformica again.
+    Conformica #{version} is an alpha pre-release. The app is signed with a
+    Developer ID certificate and notarized by Apple, so macOS asks once to
+    confirm you want to open an app downloaded from the internet.
   EOS
 end

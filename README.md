@@ -23,7 +23,7 @@ See Homebrew's [Tap Trust](https://docs.brew.sh/Tap-Trust) page for what trustin
 
 ## Before you open it
 
-Conformica is in **alpha**: the published build is a pre-release ahead of `v0.1.0`, and the Mac app is **not signed or notarized**. macOS blocks it the first time you open it. To allow it, open **System Settings → Privacy & Security**, click **Open Anyway**, then open Conformica again.
+Conformica is in **alpha**: the published build is a pre-release ahead of `v0.1.0`. The Mac app is **signed with a Developer ID certificate and notarized** by Apple, so macOS asks once to confirm you want to open an app downloaded from the internet.
 
 This tap follows the newest published Conformica release, pre-releases included.
 
