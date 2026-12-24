@@ -1,6 +1,6 @@
 cask "conformica" do
-  version "0.1.0-alpha.1"
-  sha256 "c185e8c3b5df2e78fb6648c23aaf0e8d06905c1d68d0684aef00a3b361924007"
+  version "0.1.0-alpha.2"
+  sha256 "b5dce2d687b7dbb338b12bdb3d7d4eeb2f96632acf0de01ef8bd56ee97743705"
 
   url "https://github.com/learnteqs/conformica/releases/download/v#{version}/Conformica_#{version}_universal.dmg",
       verified: "github.com/learnteqs/conformica/"
